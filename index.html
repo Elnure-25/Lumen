@@ -1,0 +1,447 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Lumen | Premium Audio</title>
+
+    <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            margin: 0;
+            font-family: Arial, sans-serif;
+        }
+
+        .card-container {
+            perspective: 1800px;
+        }
+
+        .product-card {
+            transform-style: preserve-3d;
+            transition: transform .25s ease, box-shadow .3s ease;
+            isolation: isolate;
+        }
+
+        .product-display {
+            transform-style: preserve-3d;
+            transition: transform .25s ease-out;
+        }
+
+        .product-image {
+            filter: drop-shadow(0 20px 18px rgba(0, 0, 0, .35));
+            transition: transform .4s ease;
+        }
+
+        .product-card:hover .product-image {
+            transform: scale(1.06) rotate(-4deg);
+        }
+
+        .color-option {
+            transition: transform .2s ease, outline .2s ease;
+        }
+
+        .color-option:hover {
+            transform: translateY(-4px) scale(1.08);
+        }
+
+        .color-option.active {
+            outline: 2px solid white;
+            outline-offset: 3px;
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+            *,
+            *::before,
+            *::after {
+                scroll-behavior: auto !important;
+                transition-duration: .01ms !important;
+            }
+        }
+    </style>
+</head>
+
+<body class="bg-slate-100 text-slate-900">
+
+    <!-- HEADER -->
+
+    <header class="sticky top-0 z-50 border-b border-white/10 bg-slate-950/95 text-white shadow-xl backdrop-blur-xl">
+
+        <nav class="relative mx-auto flex h-20 max-w-7xl items-center justify-between px-5 sm:px-6 lg:px-8">
+
+            <!-- LOGO -->
+
+            <a href="#" class="group flex items-center gap-3">
+
+                <span class="flex h-11 w-11 items-center justify-center rounded-xl border border-white/15 bg-gradient-to-br from-blue-500 to-violet-600 text-xl font-bold text-white shadow-lg transition group-hover:scale-105">
+                    L
+                </span>
+
+                <span class="text-2xl font-bold tracking-[.16em] text-white">
+                    LUMEN<span class="text-blue-400">.</span>
+                </span>
+
+            </a>
+
+
+            <!-- NAVIGATION -->
+
+            <div class="hidden items-center gap-9 md:flex">
+
+                <a href="#" class="text-sm font-medium text-slate-300 transition hover:text-white">
+                    Home
+                </a>
+
+                <a href="#product" class="text-sm font-medium text-slate-300 transition hover:text-white">
+                    Products
+                </a>
+
+                <a href="#about" class="text-sm font-medium text-slate-300 transition hover:text-white">
+                    About
+                </a>
+
+                <a href="#contact" class="text-sm font-medium text-slate-300 transition hover:text-white">
+                    Contact
+                </a>
+
+            </div>
+
+
+            <!-- LOGIN AND REGISTER -->
+
+            <div class="hidden items-center gap-3 md:flex">
+
+                <a href="login.html" class="rounded-full px-5 py-2.5 text-sm font-semibold text-slate-200 transition hover:bg-white/10 hover:text-white">
+                    Log in
+                </a>
+
+                <a href="register.html" class="rounded-full border border-blue-400/40 bg-gradient-to-r from-blue-500 to-violet-600 px-5 py-2.5 text-sm font-semibold text-white shadow-lg transition hover:-translate-y-0.5 hover:from-blue-400 hover:to-violet-500">
+                    Register
+                </a>
+
+            </div>
+
+
+            <!-- MOBILE MENU BUTTON -->
+
+            <button id="mobile-menu-btn"
+                type="button"
+                aria-label="Toggle navigation"
+                aria-expanded="false"
+                class="rounded-lg border border-white/10 p-2 text-white transition hover:bg-white/10 md:hidden">
+
+                <svg class="h-6 w-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                        d="M4 6h16M4 12h16M4 18h16" />
+                </svg>
+
+            </button>
+
+        </nav>
+
+
+        <!-- MOBILE MENU -->
+
+        <div id="mobile-menu" class="hidden border-t border-white/10 bg-slate-950 px-5 py-5 md:hidden">
+
+            <div class="flex flex-col gap-4">
+
+                <a href="#" class="text-sm font-medium text-slate-300 hover:text-white">
+                    Home
+                </a>
+
+                <a href="#product" class="text-sm font-medium text-slate-300 hover:text-white">
+                    Products
+                </a>
+
+                <a href="#about" class="text-sm font-medium text-slate-300 hover:text-white">
+                    About
+                </a>
+
+                <a href="#contact" class="text-sm font-medium text-slate-300 hover:text-white">
+                    Contact
+                </a>
+
+                <div class="mt-2 grid grid-cols-2 gap-3 border-t border-white/10 pt-4">
+
+                    <a href="login.html" class="rounded-full border border-white/15 px-4 py-3 text-center text-sm font-semibold text-white hover:bg-white/10">
+                        Log in
+                    </a>
+
+                    <a href="register.html" class="rounded-full bg-gradient-to-r from-blue-500 to-violet-600 px-4 py-3 text-center text-sm font-semibold text-white">
+                        Register
+                    </a>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </header>
+
+
+    <!-- MAIN -->
+
+    <main>
+
+        <!-- INTRO SECTION -->
+
+        <section class="mx-auto max-w-7xl px-5 pb-3 pt-14 text-center sm:pt-16">
+
+            <p class="mb-3 text-sm font-semibold uppercase tracking-[.25em] text-blue-600">
+                Discover the collection
+            </p>
+
+            <h1 class="text-4xl font-bold tracking-tight text-gray-900 sm:text-5xl">
+                Find your perfect sound.
+            </h1>
+
+            <p class="mx-auto mt-4 max-w-2xl leading-7 text-gray-600">
+                Premium design, immersive audio and comfort made for every day.
+            </p>
+
+        </section>
+
+<!-- PRODUCTS SECTION -->
+
+<section id="product"
+    class="mx-auto max-w-7xl px-5 py-12 lg:px-8 lg:py-16">
+
+    <div id="products-container"
+        class="grid grid-cols-1 items-stretch gap-8 md:grid-cols-2 lg:grid-cols-3">
+
+    </div>
+
+</section>
+       
+
+
+        <!-- ABOUT SECTION -->
+
+        <section id="about" class="bg-white px-5 py-16">
+
+            <div class="mx-auto max-w-7xl text-center">
+
+                <p class="text-xs font-bold uppercase tracking-[.25em] text-blue-600">
+                    The Lumen difference
+                </p>
+
+                <h2 class="mt-3 text-3xl font-bold text-gray-900 sm:text-4xl">
+                    Designed around your day
+                </h2>
+
+                <p class="mx-auto mt-4 max-w-2xl leading-7 text-gray-600">
+                    Thoughtful details, simple controls and a comfortable fit come together in our audio collection.
+                </p>
+
+
+                <div class="mt-10 grid grid-cols-1 gap-6 md:grid-cols-3">
+
+                    <div class="rounded-2xl border border-gray-200 p-7 shadow-sm transition hover:-translate-y-1 hover:shadow-lg">
+
+                        <div class="mx-auto flex h-14 w-14 items-center justify-center rounded-2xl bg-blue-100 text-2xl">
+                            ♪
+                        </div>
+
+                        <h3 class="mt-5 text-lg font-bold text-gray-900">
+                            Premium Sound
+                        </h3>
+
+                        <p class="mt-2 text-sm leading-6 text-gray-600">
+                            Enjoy clear audio and rich sound quality.
+                        </p>
+
+                    </div>
+
+
+                    <div class="rounded-2xl border border-gray-200 p-7 shadow-sm transition hover:-translate-y-1 hover:shadow-lg">
+
+                        <div class="mx-auto flex h-14 w-14 items-center justify-center rounded-2xl bg-purple-100 text-2xl">
+                            ◈
+                        </div>
+
+                        <h3 class="mt-5 text-lg font-bold text-gray-900">
+                            Modern Design
+                        </h3>
+
+                        <p class="mt-2 text-sm leading-6 text-gray-600">
+                            Minimal design made for everyday use.
+                        </p>
+
+                    </div>
+
+
+                    <div class="rounded-2xl border border-gray-200 p-7 shadow-sm transition hover:-translate-y-1 hover:shadow-lg">
+
+                        <div class="mx-auto flex h-14 w-14 items-center justify-center rounded-2xl bg-indigo-100 text-2xl">
+                            ✦
+                        </div>
+
+                        <h3 class="mt-5 text-lg font-bold text-gray-900">
+                            Lasting Comfort
+                        </h3>
+
+                        <p class="mt-2 text-sm leading-6 text-gray-600">
+                            Designed to keep you comfortable all day.
+                        </p>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </section>
+
+    </main>
+
+
+    <!-- FOOTER -->
+
+    <footer id="contact" class="relative overflow-hidden border-t border-white/10 bg-slate-950 text-white">
+
+        <div class="pointer-events-none absolute -left-32 top-0 h-72 w-72 rounded-full bg-blue-600/10 blur-3xl"></div>
+
+        <div class="pointer-events-none absolute -right-24 bottom-0 h-72 w-72 rounded-full bg-violet-600/10 blur-3xl"></div>
+
+
+        <div class="relative mx-auto max-w-7xl px-5 pb-7 pt-14 sm:px-6 lg:px-8">
+
+            <div class="mb-12 grid grid-cols-1 gap-10 sm:grid-cols-2 lg:grid-cols-4">
+
+
+                <!-- FOOTER BRAND -->
+
+                <div class="lg:col-span-2">
+
+                    <a href="#" class="mb-5 inline-flex items-center gap-3">
+
+                        <span class="flex h-11 w-11 items-center justify-center rounded-xl border border-white/15 bg-gradient-to-br from-blue-500 to-violet-600 text-xl font-bold text-white shadow-lg">
+                            L
+                        </span>
+
+                        <span class="text-2xl font-bold tracking-[.16em] text-white">
+                            LUMEN<span class="text-blue-400">.</span>
+                        </span>
+
+                    </a>
+
+                    <p class="mb-6 max-w-sm text-sm leading-7 text-slate-400">
+                        Discover premium audio products designed to bring comfort, clarity and exceptional sound to your everyday life.
+                    </p>
+
+                    <div class="flex gap-3">
+
+                        <a href="#" aria-label="Instagram" class="flex h-10 w-10 items-center justify-center rounded-full border border-white/10 bg-white/5 text-sm font-semibold text-slate-300 transition hover:border-blue-400/50 hover:bg-blue-500/15 hover:text-white">
+                            ig
+                        </a>
+
+                        <a href="#" aria-label="Facebook" class="flex h-10 w-10 items-center justify-center rounded-full border border-white/10 bg-white/5 text-sm font-semibold text-slate-300 transition hover:border-blue-400/50 hover:bg-blue-500/15 hover:text-white">
+                            f
+                        </a>
+
+                        <a href="#" aria-label="X" class="flex h-10 w-10 items-center justify-center rounded-full border border-white/10 bg-white/5 text-sm font-semibold text-slate-300 transition hover:border-blue-400/50 hover:bg-blue-500/15 hover:text-white">
+                            𝕏
+                        </a>
+
+                    </div>
+
+                </div>
+
+
+                <!-- EXPLORE -->
+
+                <div>
+
+                    <h3 class="mb-5 text-sm font-bold uppercase tracking-[.16em] text-white">
+                        Explore
+                    </h3>
+
+                    <ul class="space-y-3 text-sm text-slate-400">
+
+                        <li>
+                            <a href="#" class="transition hover:text-blue-300">Home</a>
+                        </li>
+
+                        <li>
+                            <a href="#product" class="transition hover:text-blue-300">Our Products</a>
+                        </li>
+
+                        <li>
+                            <a href="#about" class="transition hover:text-blue-300">About Us</a>
+                        </li>
+
+                        <li>
+                            <a href="#contact" class="transition hover:text-blue-300">Contact</a>
+                        </li>
+
+                    </ul>
+
+                </div>
+
+
+                <!-- ACCOUNT -->
+
+                <div>
+
+                    <h3 class="mb-5 text-sm font-bold uppercase tracking-[.16em] text-white">
+                        Account & Support
+                    </h3>
+
+                    <ul class="space-y-3 text-sm text-slate-400">
+
+                        <li>
+                            <a href="login.html" class="transition hover:text-blue-300">Log in</a>
+                        </li>
+
+                        <li>
+                            <a href="register.html" class="transition hover:text-blue-300">Create an account</a>
+                        </li>
+
+                        <li>
+                            <a href="#contact" class="transition hover:text-blue-300">Help Center</a>
+                        </li>
+
+                        <li>
+                            <a href="#contact" class="transition hover:text-blue-300">Privacy Policy</a>
+                        </li>
+
+                    </ul>
+
+                </div>
+
+            </div>
+
+
+            <!-- COPYRIGHT -->
+
+            <div class="flex flex-col gap-3 border-t border-white/10 pt-6 text-xs text-slate-500 sm:flex-row sm:items-center sm:justify-between">
+
+                <p>
+                    © 2026 LUMEN. All rights reserved.
+                </p>
+
+                <p>
+                    Premium sound. Thoughtful design.
+                </p>
+
+            </div>
+
+        </div>
+
+    </footer>
+
+<script src="/app.js"></script>
+</body>
+
+</html>

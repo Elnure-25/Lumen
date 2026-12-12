@@ -1,0 +1,303 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+    <title>Welcome Back</title>
+
+    <style>
+        :root {
+            --bg: #131a2e;
+            --blue: #3b82f6;
+            --pink: #ec4899;
+            --purple: #8b5cf6;
+            --text: #ffffff;
+            --muted: #cbd5e1;
+
+            box-sizing: border-box;
+            padding-top: env(safe-area-inset-top, 0px);
+            padding-bottom: env(safe-area-inset-bottom, 0px);
+        }
+
+        *,
+        *::before,
+        *::after {
+            box-sizing: border-box;
+        }
+
+        html,
+        body {
+            height: 100%;
+            margin: 0;
+        }
+
+        body {
+            background: var(--bg);
+            color: var(--text);
+            font-family: "Segoe UI", system-ui, -apple-system, Roboto, Arial, sans-serif;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+            overflow: hidden;
+            position: relative;
+        }
+
+        /* Blurred background blobs */
+        .blob {
+            position: absolute;
+            border-radius: 50%;
+            filter: blur(70px);
+            pointer-events: none;
+        }
+
+        .blob.blue {
+            width: 340px;
+            height: 340px;
+            background: var(--blue);
+            left: 12%;
+            top: 18%;
+            opacity: .9;
+            animation: float1 12s ease-in-out infinite alternate;
+        }
+
+        .blob.pink {
+            width: 380px;
+            height: 380px;
+            background: var(--pink);
+            right: 10%;
+            bottom: 8%;
+            opacity: .9;
+            animation: float2 14s ease-in-out infinite alternate;
+        }
+
+        @keyframes float1 {
+            to {
+                transform: translate(60px, 40px) scale(1.1);
+            }
+        }
+
+        @keyframes float2 {
+            to {
+                transform: translate(-50px, -30px) scale(1.08);
+            }
+        }
+
+        /* Glass card */
+        .card {
+            position: relative;
+            z-index: 1;
+            width: 100%;
+            max-width: 420px;
+            padding: 32px 36px 40px;
+            border-radius: 24px;
+            background: rgba(255, 255, 255, 0.08);
+            border: 1px solid rgba(255, 255, 255, 0.15);
+            backdrop-filter: blur(24px);
+            -webkit-backdrop-filter: blur(24px);
+            box-shadow: 0 20px 50px rgba(0, 0, 0, 0.35);
+        }
+
+        /* Back to website link */
+        .back-link {
+            display: inline-block;
+            margin-bottom: 28px;
+            color: var(--muted);
+            font-size: .85rem;
+            text-decoration: none;
+            transition: color .2s, transform .2s;
+        }
+
+        .back-link:hover {
+            color: var(--text);
+            transform: translateX(-4px);
+        }
+
+        h1 {
+            margin: 0 0 8px;
+            font-size: 1.75rem;
+            font-weight: 700;
+        }
+
+        .sub {
+            margin: 0 0 28px;
+            color: var(--muted);
+            font-size: .95rem;
+        }
+
+        label {
+            display: block;
+            margin-bottom: 8px;
+            font-size: .85rem;
+            color: var(--muted);
+        }
+
+        .field {
+            margin-bottom: 20px;
+        }
+
+        input {
+            width: 100%;
+            padding: 14px 16px;
+            border: 1px solid transparent;
+            border-radius: 12px;
+            background: rgba(15, 23, 42, 0.35);
+            color: var(--text);
+            font-size: 1rem;
+            outline: none;
+            transition: border-color .2s, background .2s;
+        }
+
+        input::placeholder {
+            color: rgba(203, 213, 225, 0.5);
+        }
+
+        input:focus {
+            border-color: var(--blue);
+            background: rgba(15, 23, 42, 0.5);
+        }
+
+        button {
+            width: 100%;
+            margin-top: 6px;
+            padding: 14px;
+            border: 0;
+            border-radius: 12px;
+            background: var(--blue);
+            color: var(--text);
+            font-size: 1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: transform .15s, filter .2s;
+        }
+
+        button:hover {
+            filter: brightness(1.1);
+        }
+
+        button:active {
+            transform: scale(.98);
+        }
+
+        button:focus-visible {
+            outline: 2px solid #fff;
+            outline-offset: 3px;
+        }
+
+        .msg {
+            margin: 14px 0 0;
+            min-height: 1.2em;
+            text-align: center;
+            font-size: .9rem;
+            color: #fca5a5;
+        }
+
+        .msg.ok {
+            color: #86efac;
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+            .blob {
+                animation: none;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .card {
+                padding: 28px 24px 32px;
+            }
+
+            .blob.blue {
+                left: -10%;
+            }
+
+            .blob.pink {
+                right: -15%;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="blob blue"></div>
+    <div class="blob pink"></div>
+
+    <main class="card">
+
+        <a href="index.html" class="back-link">
+            ← Back to website
+        </a>
+
+        <h1>Welcome Back</h1>
+        <p class="sub">Please enter your details to sign in.</p>
+
+        <form id="loginForm" novalidate>
+
+            <div class="field">
+                <label for="email">Email Address</label>
+                <input
+                    id="email"
+                    type="email"
+                    placeholder="hello@example.com"
+                    autocomplete="email"
+                    required
+                >
+            </div>
+
+            <div class="field">
+                <label for="password">Password</label>
+                <input
+                    id="password"
+                    type="password"
+                    placeholder="••••••••"
+                    autocomplete="current-password"
+                    required
+                >
+            </div>
+
+            <a href="/index.html"><button type="submit">Sign In</button></a>
+
+            <p class="msg" id="msg" role="status"></p>
+
+        </form>
+
+    </main>
+
+    <script>
+        const loginForm = document.getElementById("loginForm");
+        const email = document.getElementById("email");
+        const password = document.getElementById("password");
+        const msg = document.getElementById("msg");
+
+        loginForm.addEventListener("submit", function (event) {
+            event.preventDefault();
+
+            const emailValue = email.value.trim();
+            const passwordValue = password.value.trim();
+
+            msg.classList.remove("ok");
+
+            if (emailValue === "" || passwordValue === "") {
+                msg.textContent = "Please fill in all fields.";
+                return;
+            }
+
+            if (!emailValue.includes("@") || !emailValue.includes(".")) {
+                msg.textContent = "Please enter a valid email address.";
+                return;
+            }
+
+            if (passwordValue.length < 6) {
+                msg.textContent = "Password must be at least 6 characters.";
+                return;
+            }
+
+            msg.textContent = "Login form submitted successfully!";
+            msg.classList.add("ok");
+        });
+    </script>
+
+</body>
+</html>
